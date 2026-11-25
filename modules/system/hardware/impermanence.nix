@@ -66,6 +66,7 @@
             "Projects"
             "wallpaper"
             "neovim"
+            "yazi"
             "org"
             "Backups"
 

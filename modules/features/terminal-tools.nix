@@ -15,7 +15,6 @@
       yt-dlp
       gh
       btop
-      zellij
     ];
   };
 }

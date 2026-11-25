@@ -3,6 +3,7 @@
     modules = with self.nixosModules; [
       oh-my-posh
       tmux
+      tuios
       yazi
       neovim
       bottom

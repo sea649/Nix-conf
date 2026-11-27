@@ -159,6 +159,7 @@
             ".local/state/SEA-neovim-config/shada"
             ".local/state/syncthing"
             ".local/state/syncthing-versions"
+            ".local/share/devenv"
             ".local/state/opencode"
             ".local/state/nordend"
             ".local/state/luciole"

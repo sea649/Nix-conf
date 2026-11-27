@@ -308,6 +308,15 @@ with_argument = true
 unbind_proc = true
 
 [[modules]]
+description = "pkill"
+prefix = "pk"
+cmd = """
+pkill {}
+"""
+with_argument = true
+unbind_proc = true
+
+[[modules]]
 description = "fd file search"
 prefix = "fd"
 cmd = """

@@ -1,2 +1,10 @@
 [appearance]
 theme = "catppuccin_mocha"
+
+[keybindings]
+preset = "tuios"
+lock = true
+leader_key = "ctrl+b"
+
+[keybindings.terminal_mode]
+nest = ["alt+shift+enter"]

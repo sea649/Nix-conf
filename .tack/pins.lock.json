@@ -135,9 +135,9 @@
     "type": "github",
     "owner": "sea649",
     "repo": "Seashell",
-    "rev": "7d1ece0499e5fbd65a25baa1fb9438145c651b95",
-    "narHash": "sha256-bzVpq90IJUdkEUiqJijSNk7ZvmRvtx3uVmykaBnRplo=",
-    "lastModified": 1795869746
+    "rev": "732121a7b320564b016159e2b4b967f4ff64fc9f",
+    "narHash": "sha256-w/Ggxj+iwOv/ei2i1d9tSBTBCF1hxAaCH4KRpyrpfeo=",
+    "lastModified": 1795882396
   },
   "serein": {
     "type": "github",

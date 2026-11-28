@@ -1,0 +1,20 @@
+[metadata]
+name = "notes"
+description = "Fuzzy-find notes in ~/Sync/Notes"
+requirements = ["fd", "bat"]
+
+[source]
+command = "fd -e md -e org -e txt . ~/Sync/Notes"
+display = "{split:/:-1}"
+
+[preview]
+command = "bat -pp --color=always --line-range=:300 '{}'"
+
+[keybindings]
+ctrl-e = "actions:nvim"
+ctrl-y = "copy_entry_to_clipboard"
+
+[actions.nvim]
+description = "Open the note in nvim"
+command = "nvim '{}'"
+mode = "execute"

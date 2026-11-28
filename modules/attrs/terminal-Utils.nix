@@ -8,6 +8,7 @@
       neovim
       bottom
       lazygit
+      television
       terminal-tools
     ];
   in {

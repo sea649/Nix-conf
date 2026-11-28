@@ -117,6 +117,7 @@
             ".config/SEA-neovim-config"
             ".config/zellij"
             ".local/share/zoxide"
+            ".local/share/television"
             ".local/state/fzf"
             ".config/btop"
             ".local/state/lazygit"

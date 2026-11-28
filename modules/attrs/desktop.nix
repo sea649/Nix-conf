@@ -21,6 +21,7 @@
       qbittorrent
       luciole
       tuta
+      localsend
 
       # -- Utils --
       beets

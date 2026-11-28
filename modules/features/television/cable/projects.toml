@@ -1,0 +1,26 @@
+[metadata]
+name = "projects"
+description = "Fuzzy-find git repositories in ~/Projects and ~/Nix-conf"
+requirements = ["fd", "git", "bat"]
+
+[source]
+command = "fd -H -g .git -t d -d 8 ~/Projects ~/Nix-conf -E '.Trash*' --exec dirname '{}'"
+display = "{split:/:-1}"
+
+[preview]
+command = "cd '{}' && { git status --short --branch; echo; git log --oneline -n 12 --decorate; echo; ls -1 | head -20; } 2>/dev/null"
+
+[keybindings]
+ctrl-g = "actions:lazygit"
+ctrl-e = "actions:nvim"
+ctrl-y = "copy_entry_to_clipboard"
+
+[actions.lazygit]
+description = "Open the repository in lazygit"
+command = "lazygit -p '{}'"
+mode = "execute"
+
+[actions.nvim]
+description = "Open the repository in nvim"
+command = "nvim '{}'"
+mode = "execute"

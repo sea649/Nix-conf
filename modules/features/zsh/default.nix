@@ -52,6 +52,7 @@
         self'.packages.lazygit
         self'.packages.oh-my-posh
         self'.packages.otter-launcher
+        self'.packages.television
         inputs'.neovim-conf.packages.default
       ];
 
@@ -139,6 +140,10 @@
           [[ -n "$cwd" && "$cwd" != "$PWD" && -d "$cwd" ]] && builtin cd -- "$cwd"
           command rm -f -- "$tmp"
         }
+
+        eval "$(${lib.getExe self'.packages.television} init zsh)"
+        bindkey -M vicmd '^T' tv-smart-autocomplete
+        bindkey -M vicmd '^R' tv-shell-history
       '';
     };
   };

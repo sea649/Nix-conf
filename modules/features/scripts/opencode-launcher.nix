@@ -10,7 +10,7 @@
         ];
         text = ''
           set -euo pipefail
-          dir=$(find ~ -maxdepth 4 -type d 2>/dev/null | fzf) || exit
+          dir=$(tv dirs)
           cd "$dir"
           exec opencode
         '';

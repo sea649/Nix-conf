@@ -1,0 +1,158 @@
+# tack pins
+# edit by hand or with tack add / rm / alias
+# nix reads pins.lock.json
+# this file drives tack update
+
+# shorturl schemes
+# scheme rest expands rest into {path}
+[shorturls]
+# gh = "github:{path}"
+
+# all_follow maps input names to the top-level pin they follow
+# opt out per-input with exclude_follow
+[all_follow]
+# nixpkgs = "nixpkgs"
+# nixpkgs = ["nixpkgs-stable", "nixpkgs-unstable"]
+
+# inputs.<name> fields
+#   url             required, shorturl ok, ?rev=<sha> pins an exact commit
+#   type            flake (default), fetch, or fixed
+#   flake           legacy false means type = "fetch"
+#   follows         { child = "pin" } override map
+#   exclude_follow  all_follow names to skip
+#   dir             subdir holding flake.nix
+#   submodules      fetch git submodules
+#   unpack          fixed-only tarball or file
+[tack]
+recomposable = true
+
+[inputs]
+
+[inputs.nixpkgs]
+url = "github:nixos/nixpkgs/nixos-unstable"
+
+# -- core --
+[inputs.core.flake-parts]
+url = "github:hercules-ci/flake-parts"
+
+[inputs.core.wrappers]
+url = "github:nix-community/nix-wrapper-modules"
+
+[inputs.core.wrappers.follows]
+nixpkgs = "nixpkgs"
+
+[inputs.core.import-tree]
+url = "github:vic/import-tree"
+
+[inputs.core.nix-index-database]
+url = "github:nix-community/nix-index-database"
+
+[inputs.core.nix-index-database.follows]
+nixpkgs = "nixpkgs"
+
+[inputs.core.nixos-hardware]
+url = "github:NixOS/nixos-hardware"
+
+[inputs.core.nixos-hardware.follows]
+nixpkgs = "nixpkgs"
+
+[inputs.core.hjem]
+url = "github:feel-co/hjem"
+
+[inputs.core.hjem.follows]
+nixpkgs = "nixpkgs"
+
+[inputs.core.agenix]
+url = "github:ryantm/agenix"
+
+[inputs.core.agenix.follows]
+nixpkgs = "nixpkgs"
+
+[inputs.core.disko]
+url = "github:nix-community/disko"
+
+[inputs.core.disko.follows]
+nixpkgs = "nixpkgs"
+
+[inputs.core.impermanence]
+url = "github:nix-community/impermanence"
+
+[inputs.core.impermanence.follows]
+nixpkgs = "nixpkgs"
+
+# -- desktop --
+[inputs.desktop.umbriel]
+url = "github:noctalia-dev/umbriel/cachix"
+
+[inputs.desktop.wallpapers]
+url = "git+https://codeberg.org/SEA1111111/wallpaper"
+type = "fetch"
+
+[inputs.desktop.seashell]
+url = "github:sea649/Seashell"
+
+[inputs.desktop.seashell.follows]
+nixpkgs = "nixpkgs"
+
+# noctalia is intentionally not pinned yet. to enable it, uncomment the pin
+# and keep it on the cachix branch without a nixpkgs follow so the cache hits.
+# [inputs.desktop.noctalia]
+# url = "github:noctalia-dev/noctalia/cachix"
+
+# -- kernel --
+[inputs.kernel.jovian]
+url = "github:Jovian-Experiments/Jovian-NixOS"
+
+[inputs.kernel.jovian.follows]
+nixpkgs = "nixpkgs"
+
+# -- apps --
+[inputs.apps.helium]
+url = "github:oxcl/nix-flake-helium-browser"
+
+[inputs.apps.helium.follows]
+nixpkgs = "nixpkgs"
+
+[inputs.apps.otter-launcher]
+url = "github:kuokuo123/otter-launcher"
+
+[inputs.apps.otter-launcher.follows]
+nixpkgs = "nixpkgs"
+
+[inputs.apps.serein]
+url = "github:ViceVerse-cz/Serein"
+
+[inputs.apps.serein.follows]
+nixpkgs = "nixpkgs"
+
+[inputs.apps.fsel]
+url = "github:Mjoyufull/fsel"
+
+[inputs.apps.fsel.follows]
+nixpkgs = "nixpkgs"
+
+# -- configs --
+[inputs.configs.neovim-conf]
+url = "git+https://codeberg.org/SEA1111111/neovim-config"
+
+[inputs.configs.neovim-conf.follows]
+nixpkgs = "nixpkgs"
+wrappers = "wrappers"
+
+[inputs.configs.yazi-conf]
+url = "git+https://codeberg.org/SEA1111111/yazi-config"
+
+[inputs.configs.yazi-conf.follows]
+flake-parts = "flake-parts"
+nixpkgs = "nixpkgs"
+wrappers = "wrappers"
+
+# -- file managers --
+[inputs.file-managers.nordend]
+url = "github:pankaspe/nordend-fm"
+
+[inputs.file-managers.nordend.follows]
+nixpkgs = "nixpkgs"
+
+[inputs.file-managers.luciole]
+url = "github:noctalia-dev/luciole/cachix"

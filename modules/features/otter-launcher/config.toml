@@ -99,6 +99,20 @@ umbriel msg window-center;
 wiremix
 """
 
+[[modules]]
+description = "tray actions"
+prefix = "tr"
+cmd = """
+umbriel msg window-set-primary-extent 0.365;
+umbriel msg window-set-secondary-extent 0.600;
+umbriel msg window-center;
+key=$(seashell tray list | fsel --dmenu --delimiter $'\t' --with-nth 2 | cut -f1);
+[ -n "$key" ] || exit 0;
+action=$(seashell tray actions "$key" | fsel --dmenu --delimiter $'\t' --with-nth 2 | cut -f1);
+[ -n "$action" ] || exit 0;
+seashell tray run "$key" "$action"
+"""
+
 
 [[modules]]
 description = "set power profile"
@@ -224,7 +238,7 @@ cmd = """
 umbriel msg window-set-primary-extent 0.365;
 umbriel msg window-set-secondary-extent 0.600;
 umbriel msg window-center;
-makoctl history -j | jq -r '.[] | [
+seashell notifications history --json | jq -r '.[] | [
   ((.summary // "(no summary)") | gsub("[\t\r\n]"; " ")),
   ("app: " + (.app_name // "unknown")
    + " · urgency: " + (.urgency // "normal")
@@ -235,7 +249,7 @@ makoctl history -j | jq -r '.[] | [
 [[modules]]
 description = "toggle night light"
 prefix = "nl"
-cmd = "pkill -USR1 -x wlsunset"
+cmd = "seashell msg nightlight toggle"
 
 # -- Session management --
 

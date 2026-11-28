@@ -9,7 +9,6 @@
 
     programs.umbriel = {
       enable = true;
-      package = pkgs.umbriel;
     };
 
     environment.systemPackages = with pkgs; [wlr-randr wlrctl];

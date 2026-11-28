@@ -3,17 +3,11 @@
     modules = with self.nixosModules; [
       # -- desktop environment --
       greeter
-      hypridle
-      hyprlock
-      mako
-      nightlight
       otter-launcher
       polkit-agent
       screenshot
-      swaybg
-      swayosd
+      seashell
       umbriel
-      waybar
 
       # -- Apps --
       browser

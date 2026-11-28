@@ -9,4 +9,5 @@ let
 in {
   "vfs-yazi.age".publicKeys = all;
   "newsFlash.age".publicKeys = all;
+  "nix-access-tokens.age".publicKeys = all;
 }

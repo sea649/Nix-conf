@@ -22,6 +22,11 @@
         mode = "0400";
         path = "${config.dotfiles.repoPath}/Newsflash.OPML";
       };
+      nix-access-tokens = {
+        file = ../../secrets/nix-access-tokens.age;
+        owner = config.dotfiles.username;
+        mode = "0400";
+      };
     };
     environment.systemPackages = with pkgs; [
       age

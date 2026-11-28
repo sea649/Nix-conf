@@ -26,7 +26,7 @@ order = [ "default", "bar_leftside", "bar_top" ]
     capsule_radius = 0
     center = [ "clock" ]
     concave_edge_corners = false
-    enabled = false
+    enabled = true
     end = [ "group:g7", "workspaces" ]
     margin_ends = 0
     position = "top"
@@ -256,13 +256,13 @@ pre_action_fade_seconds = 0
     timeout = 660.0
 
 [location]
-auto_locate = true
+auto_locate = false
 
 [lockscreen]
 allow_empty_password = false
 blur_intensity = 0.24999999441206455
 blurred_desktop = true
-enabled = false
+enabled = true
 tint_intensity = 0.0
 wallpaper = ""
 

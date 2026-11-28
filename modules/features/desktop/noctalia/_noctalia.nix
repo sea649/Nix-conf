@@ -6,7 +6,7 @@
   }: let
     noctaliaConfigHome = pkgs.runCommand "noctalia-config-home" {} ''
       mkdir -p $out/noctalia
-      ln -s ${config.dotfiles.noctaliaConfig} $out/noctalia/config.toml
+      ln -s ${./noctalia.toml} $out/noctalia/config.toml
     '';
 
     noctalia = inputs.wrappers.lib.wrapPackage ({...}: {

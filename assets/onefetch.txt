@@ -1,12 +1,12 @@
-         :::.    ':::::     ::::'          Project: Nix-conf (4 branches)
+         :::.    ':::::     ::::'          Project: Nix-conf (1 branch)
          '::::    ':::::.  ::::'           Created: 2 weeks ago
            ::::     '::::.:::::            Languages:                           
      ......:::::..... ::::::::                         Nix (94.4 %)  CSS (5.6 %)
-    :::::::::::::::::. ::::::    ::::.     Author: 100% sea 44
-   :::::::::::::::::::: :::::.  .::::'     Last change: 2 hours ago
-         .....           ::::' :::::'      Activity: ▁▁▁▁▁▁▁▁▁▁▁█ 44 commits (1y)
-        :::::            '::' :::::'       Commits: 44
- ......:::::               ' ::::::::::.   Lines of code: 2885
+    :::::::::::::::::. ::::::    ::::.     Author: 100% sea 45
+   :::::::::::::::::::: :::::.  .::::'     Last change: 39 minutes ago
+         .....           ::::' :::::'      Activity: ▁▁▁▁▁▁▁▁▁▁▁█ 45 commits (1y)
+        :::::            '::' :::::'       Commits: 45
+ ......:::::               ' ::::::::::.   Lines of code: 2889
 :::::::::::                 ::::::::::::   Size: 763.21 KiB (136 files)
  ::::::::: ..              :::::           License: MIT
     .:::: .:::            :::::            

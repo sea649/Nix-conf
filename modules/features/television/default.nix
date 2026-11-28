@@ -9,7 +9,11 @@
     }
   );
 
-  perSystem = {pkgs, ...}: let
+  perSystem = {
+    pkgs,
+    inputs',
+    ...
+  }: let
     configDir = pkgs.linkFarm "television-config" [
       {
         name = "config.toml";
@@ -23,7 +27,7 @@
   in {
     packages.television = inputs.wrappers.lib.wrapPackage ({...}: {
       inherit pkgs;
-      package = pkgs.television;
+      package = inputs'.television.packages.default;
       env.TELEVISION_CONFIG = "${configDir}";
     });
   };

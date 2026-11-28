@@ -1,7 +1,8 @@
 {
   "$declared": {
     "neovim-conf": "git+https://codeberg.org/SEA1111111/neovim-config",
-    "seashell": "github:sea649/Seashell"
+    "seashell": "github:sea649/Seashell",
+    "television": "github:alexpasmantier/television"
   },
   "agenix": {
     "type": "github",
@@ -146,6 +147,15 @@
     "rev": "058e3357b251bf22f53fda4a387c22fd956790f9",
     "narHash": "sha256-1HoEaln++3KPUuPTytcRU2YarLdAqe6XFGf9nl/mJxk=",
     "lastModified": 1795220833
+  },
+  "television": {
+    "type": "github",
+    "owner": "alexpasmantier",
+    "repo": "television",
+    "rev": "d91ab5b6e005f8ea1017a67eecf2a034fadf8096",
+    "narHash": "sha256-4XLKaXsI7/fyic9v+j8ZdbVUKllgU2BFq3l++LkadJU=",
+    "lastModified": 1794778254,
+    "public": true
   },
   "umbriel": {
     "type": "github",

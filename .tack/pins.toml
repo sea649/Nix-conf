@@ -156,3 +156,6 @@ nixpkgs = "nixpkgs"
 
 [inputs.file-managers.luciole]
 url = "github:noctalia-dev/luciole/cachix"
+
+[inputs.television]
+url = "github:alexpasmantier/television"

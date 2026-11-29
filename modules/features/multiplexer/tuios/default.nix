@@ -1,5 +1,9 @@
 {...}: {
-  flake.nixosModules.tuios = {config, pkgs, ...}: {
+  flake.nixosModules.tuios = {
+    config,
+    pkgs,
+    ...
+  }: {
     environment.systemPackages = [pkgs.tuios];
 
     hjem.users.${config.dotfiles.username}.files = {

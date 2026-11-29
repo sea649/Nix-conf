@@ -1,7 +1,4 @@
-{
-  inputs,
-  ...
-}: {
+{inputs, ...}: {
   flake.nixosModules.seashell = {pkgs, ...}: {
     imports = [inputs.seashell.nixosModules.default];
 

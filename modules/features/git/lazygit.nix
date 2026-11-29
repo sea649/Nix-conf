@@ -9,6 +9,7 @@
   perSystem = {pkgs, ...}: let
     config-file = pkgs.writeText "config.yml" ''
       gui:
+        border: single
         nerdFontsVersion: "3"        # Maple Mono NF is Nerd Fonts v3
         showFileTree: true
         theme:

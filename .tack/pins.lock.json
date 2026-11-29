@@ -89,9 +89,9 @@
     "type": "git",
     "url": "https://codeberg.org/SEA1111111/neovim-config",
     "ref": "HEAD",
-    "rev": "311fb3a712f1e3fa7818db5550b7937bc34d16a0",
-    "narHash": "sha256-v/bZTlHTfxPvCbBFCFkiRzW4ZnYOIWoMu89h/I/86b4=",
-    "lastModified": 1795944143
+    "rev": "bf4b8e87cde13f998b6318dbba8f5a5c585d767f",
+    "narHash": "sha256-P4F6KHS1wkfWbDVltIXJyKLcyFTExq+TuJtMyCuf1+A=",
+    "lastModified": 1795977676
   },
   "nix-index-database": {
     "type": "github",

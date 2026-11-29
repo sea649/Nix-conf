@@ -5,7 +5,7 @@
         name = "opencode-launcher";
         runtimeInputs = [
           pkgs.opencode
-          pkgs.fzf
+          pkgs.television
           pkgs.findutils
         ];
         text = ''

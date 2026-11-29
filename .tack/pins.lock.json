@@ -2,7 +2,8 @@
   "$declared": {
     "neovim-conf": "git+https://codeberg.org/SEA1111111/neovim-config",
     "seashell": "github:sea649/Seashell",
-    "television": "github:alexpasmantier/television"
+    "television": "github:alexpasmantier/television",
+    "yazi-conf": "git+https://codeberg.org/SEA1111111/yazi-config"
   },
   "agenix": {
     "type": "github",
@@ -185,10 +186,9 @@
   "yazi-conf": {
     "type": "git",
     "url": "https://codeberg.org/SEA1111111/yazi-config",
-    "ref": "refs/heads/main",
-    "rev": "71ef4c7881c369774a59486199c5ba1085d4fe2b",
-    "narHash": "sha256-MH5yoRg+hHo3k5VL1GnzukHRXpEIPGVx6zpmV76mMak=",
-    "lastModified": 1795362856,
-    "revCount": 1
+    "ref": "HEAD",
+    "rev": "4ac5aabfe98133da804abb7f91e462174a93fd15",
+    "narHash": "sha256-aw0oMOp13itJaKi9kpp087NBBjSqK+A3Yf0t+E9Lqe0=",
+    "lastModified": 1795950999
   }
 }

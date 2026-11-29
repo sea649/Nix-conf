@@ -68,6 +68,7 @@
         nh-log = "bat /tmp/nh-switch.log";
         gc-log = "bat /tmp/nix-gc.log";
         update-log = "bat /tmp/flake-update.log";
+        ya = "YAZI_CONFIG_HOME=$HOME/yazi ${lib.getExe' inputs'.yazi-conf.packages.default "ya"}";
       };
 
       zshrc.content = ''

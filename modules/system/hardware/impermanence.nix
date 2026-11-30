@@ -133,6 +133,9 @@
             ".config/xdg-desktop-portal-wlr"
             ".config/gtk-3.0"
             ".config/gtk-4.0"
+            ".cache/amane"
+            ".cargo"
+            ".local/state/amane"
 
             # application data
             ".local/share/Steam"

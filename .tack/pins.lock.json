@@ -1,5 +1,6 @@
 {
   "$declared": {
+    "amane": "github:MystiaFin/amane",
     "neovim-conf": "git+https://codeberg.org/SEA1111111/neovim-config",
     "seashell": "github:sea649/Seashell",
     "television": "github:alexpasmantier/television",
@@ -12,6 +13,15 @@
     "rev": "5e5b88a0c8e56f291a108c2fe9934054d9745b2e",
     "narHash": "sha256-8tKjSQajD3mUND1GaAuaWTcuyUpgcGsh5V+l4ibzC7U=",
     "lastModified": 1792507013
+  },
+  "amane": {
+    "type": "github",
+    "owner": "MystiaFin",
+    "repo": "amane",
+    "rev": "544cbfc23af37f84ac237cd9bec53173981772b3",
+    "narHash": "sha256-fU20wtIC9wlOP9mvcCboSdB67zVq2ZSe9FjD7mwyHMc=",
+    "lastModified": 1792598840,
+    "public": true
   },
   "disko": {
     "type": "github",

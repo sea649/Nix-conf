@@ -6,7 +6,8 @@
       otter-launcher
       polkit-agent
       screenshot
-      seashell
+      amane
+      nightlight
       umbriel
 
       # -- Apps --

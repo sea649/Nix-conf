@@ -88,14 +88,12 @@ url = "github:noctalia-dev/umbriel/cachix"
 url = "git+https://codeberg.org/SEA1111111/wallpaper"
 type = "fetch"
 
-[inputs.desktop.seashell]
-url = "github:sea649/Seashell"
+[inputs.desktop.amane]
+url = "github:MystiaFin/amane"
 
-[inputs.desktop.seashell.follows]
+[inputs.desktop.amane.follows]
 nixpkgs = "nixpkgs"
 
-# noctalia is intentionally not pinned yet. to enable it, uncomment the pin
-# and keep it on the cachix branch without a nixpkgs follow so the cache hits.
 # [inputs.desktop.noctalia]
 # url = "github:noctalia-dev/noctalia/cachix"
 

@@ -1,2 +1,6 @@
 Newsflash.OPML
 .Trash-1000
+amane/Cargo.toml
+amane/Cargo.lock
+amane/target/
+amane/.devenv/

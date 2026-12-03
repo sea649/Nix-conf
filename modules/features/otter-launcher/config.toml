@@ -2,9 +2,9 @@
 height = 7
 empty_module = "app"
 default_module = "open"
-alternative_module = "goto"
-control_module = ""
-exec_cmd = "sh -c"
+alternative_module = "gs"
+control_module = "nos"
+exec_cmd = "zsh -c"
 vi_mode = true
 cheatsheet_entry = "?"
 cheatsheet_viewer = "less -R; clear"
@@ -14,7 +14,7 @@ external_editor = "nvim"
 [interface]
 padding = [0, 1, 0, 1]
 header = """
-\x1b[1;38;2;203;166;247msea@nixos\x1b[0m
+\x1b[1;38;2;203;166;247m sea@nixos\x1b[0m
 """
 header_color = "blue"
 prompt_sign = "> "
@@ -34,17 +34,17 @@ list_prefix_color = "reset"
 indicator_args = ""
 indicator_bare = ""
 indicator_color = "red"
-scrollbar = true
+scrollbar = false
 separator = true
 separator_label = "  otter "
 
 
 [image]
 format = "kitty"
-path = "~/Nix-conf/modules/features/otter-launcher/cat.png"
+path = "~/Nix-conf/assets/avatar.png"
 width = 12
 position = "left"
-padding = [0, 0, 0, 0]
+padding = [0, 1, 0, 1]
 
 # ---\ Modules /---
 

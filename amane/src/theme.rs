@@ -1,4 +1,7 @@
 #![allow(dead_code)]
+
+use std::sync::LazyLock;
+
 // -- Bar theme --
 // _  = 100% opacity (no alpha suffix)
 // FF = 100% opacity
@@ -17,7 +20,11 @@ pub const SURFACE_0_TRANSPARENT: &str = "#31324499";
 pub const NOTIFICATION_BACKGROUND: &str = "#313244E6";
 
 // -- Wallpaper --
-pub const WALLPAPER: &str = "/home/sea/wallpaper/wallhaven-je8p85_1920x1200.png";
+pub static WALLPAPER: LazyLock<String> = LazyLock::new(|| {
+    std::env::var("AMANE_WALLPAPER")
+        .unwrap_or_else(|_| "/home/sea/wallpaper/wallhaven-je8p85_1920x1200.png".to_owned())
+});
+
 // -- Font config --
 pub const FONT: &str = "Maple Mono NF ExtraBold";
 

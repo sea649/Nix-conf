@@ -12,6 +12,6 @@ pub fn view(_monitor: &Monitor) -> LayerWindow {
             Rectangle::new()
                 .width(Parent)
                 .height(Parent)
-                .fill(Image::cover(theme::WALLPAPER)),
+                .fill(Image::cover(theme::WALLPAPER.as_str())),
         )
 }

@@ -9,10 +9,12 @@
     "hjem": "github:feel-co/hjem",
     "impermanence": "github:nix-community/impermanence",
     "import-tree": "github:vic/import-tree",
+    "jovian": "github:Jovian-Experiments/Jovian-NixOS",
     "luciole": "github:noctalia-dev/luciole/cachix",
     "neovim-conf": "git+https://codeberg.org/SEA1111111/neovim-config",
     "nix-index-database": "github:nix-community/nix-index-database",
     "nixos-hardware": "github:NixOS/nixos-hardware",
+    "nixpkgs": "github:nixos/nixpkgs/nixos-unstable",
     "otter-launcher": "github:kuokuo123/otter-launcher",
     "serein": "github:ViceVerse-cz/Serein",
     "television": "github:alexpasmantier/television",
@@ -103,9 +105,10 @@
     "type": "github",
     "owner": "Jovian-Experiments",
     "repo": "Jovian-NixOS",
-    "rev": "fd5a7c8c359c2d0de0e2b5034311aab350b00d58",
-    "narHash": "sha256-oAvVErO+GOCTK0sJAihGST3IGztTJ+BERnN/IC0jshM=",
-    "lastModified": 1795069972
+    "rev": "ca5ef2b0691b9380448b700b2a75ae153ac729c2",
+    "narHash": "sha256-0mAKSAwsyK1m7c4ommR8h+YGflwYkAydcWBlK+n1iU4=",
+    "lastModified": 1796400907,
+    "public": true
   },
   "luciole": {
     "type": "github",
@@ -146,9 +149,10 @@
     "type": "github",
     "owner": "nixos",
     "repo": "nixpkgs",
-    "rev": "0bb8272318b4ca41bf0edc6224df3e3e3046b70d",
-    "narHash": "sha256-S5keGWzaKpuXo9MNoIC2FfTIuTyTnx8P4NhYJMEsTLI=",
-    "lastModified": 1795085501
+    "rev": "c555305170f8bdcc9d420912c04cdf3d6d61d08c",
+    "narHash": "sha256-P2MPChVGraSc3Lt8RCUpTwu07reSinLxqmVV/rzq2io=",
+    "lastModified": 1796087880,
+    "public": true
   },
   "otter-launcher": {
     "type": "github",

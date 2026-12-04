@@ -6,6 +6,7 @@ use amane::{
 
 mod battery;
 mod network;
+mod power;
 
 fn stat(percent: u8, label: &str) -> Text {
     Text::new(format!("{percent}% {label}")).color(Color::from(theme::TEXT))
@@ -115,6 +116,15 @@ pub fn view(_monitor: &Monitor) -> Row {
     if let Some(brightness) = brightness {
         boxes.push(Box::new(
             super::widget_box(80.0, stat(brightness, "")).on_scroll(brightness_scroll),
+        ));
+    }
+
+    // -- Power profile widget --
+    if let Some(text) = power::view() {
+        boxes.push(Box::new(
+            super::widget_box(60.0, text)
+                .on_click(power::cycle)
+                .on_scroll(power::scroll),
         ));
     }
 

@@ -117,6 +117,12 @@ url = "github:kuokuo123/otter-launcher"
 [inputs.apps.otter-launcher.follows]
 nixpkgs = "nixpkgs"
 
+[inputs.apps.television]
+url = "github:alexpasmantier/television"
+
+[inputs.apps.television.follows]
+nixpkgs = "nixpkgs"
+
 [inputs.apps.serein]
 url = "github:ViceVerse-cz/Serein"
 
@@ -146,14 +152,12 @@ nixpkgs = "nixpkgs"
 wrappers = "wrappers"
 
 # -- file managers --
-[inputs.file-managers.nordend]
-url = "github:pankaspe/nordend-fm"
-
-[inputs.file-managers.nordend.follows]
-nixpkgs = "nixpkgs"
+# [inputs.file-managers.nordend]
+# url = "github:pankaspe/nordend-fm"
+#
+# [inputs.file-managers.nordend.follows]
+# nixpkgs = "nixpkgs"
 
 [inputs.file-managers.luciole]
 url = "github:noctalia-dev/luciole/cachix"
 
-[inputs.television]
-url = "github:alexpasmantier/television"

@@ -14,7 +14,7 @@
       shellMonitor = "eDP-1";
       wallpaper = "wallhaven-je8p85_1920x1200.png";
       kernel = "zen";
-      browser = "helium";
+      browser = "librewolf";
       disk = {
         device = "/dev/disk/by-id/nvme-PSELN128GA17SC0_0525186035859";
         tmpfsSize = "2G";

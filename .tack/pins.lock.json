@@ -16,6 +16,7 @@
     "nixos-hardware": "github:NixOS/nixos-hardware",
     "nixpkgs": "github:nixos/nixpkgs/nixos-unstable",
     "otter-launcher": "github:kuokuo123/otter-launcher",
+    "rsvp-reader": "git+https://codeberg.org/SEA1111111/Simple-rsvp-reader",
     "serein": "github:ViceVerse-cz/Serein",
     "television": "github:alexpasmantier/television",
     "umbriel": "github:noctalia-dev/umbriel/cachix",
@@ -162,6 +163,14 @@
     "narHash": "sha256-ZT2qiDyeAJYPVyVlr1leUHzWVR4K4xNomUpEoDqKxEQ=",
     "lastModified": 1796364773,
     "public": true
+  },
+  "rsvp-reader": {
+    "type": "git",
+    "url": "https://codeberg.org/SEA1111111/Simple-rsvp-reader",
+    "ref": "HEAD",
+    "rev": "c5fd377bb6f7eb3a1bb4f06f9b1aac2a14ed3041",
+    "narHash": "sha256-NzrFnHOarihYOxZpxNAmT6tUvTvt6tRW6D09uRYbv94=",
+    "lastModified": 1796579677
   },
   "serein": {
     "type": "github",

@@ -135,6 +135,12 @@ url = "github:Mjoyufull/fsel"
 [inputs.apps.fsel.follows]
 nixpkgs = "nixpkgs"
 
+[inputs.apps.rsvp-reader]
+url = "git+https://codeberg.org/SEA1111111/Simple-rsvp-reader"
+
+[inputs.apps.rsvp-reader.follows]
+nixpkgs = "nixpkgs"
+
 # -- configs --
 [inputs.configs.neovim-conf]
 url = "git+https://codeberg.org/SEA1111111/neovim-config"
@@ -160,4 +166,5 @@ wrappers = "wrappers"
 
 [inputs.file-managers.luciole]
 url = "github:noctalia-dev/luciole/cachix"
+
 

@@ -54,6 +54,7 @@
         self'.packages.otter-launcher
         self'.packages.television
         inputs'.neovim-conf.packages.default
+        inputs'.rsvp-reader.packages.default
       ];
 
       zshAliases = {
@@ -69,6 +70,7 @@
         gc-log = "bat /tmp/nix-gc.log";
         update-log = "bat /tmp/flake-update.log";
         ya = "YAZI_CONFIG_HOME=$HOME/yazi ${lib.getExe' inputs'.yazi-conf.packages.default "ya"}";
+        re = lib.getExe inputs'.rsvp-reader.packages.default;
       };
 
       zshrc.content = ''

@@ -71,6 +71,7 @@
         update-log = "bat /tmp/flake-update.log";
         ya = "YAZI_CONFIG_HOME=$HOME/yazi ${lib.getExe' inputs'.yazi-conf.packages.default "ya"}";
         re = lib.getExe inputs'.rsvp-reader.packages.default;
+        c = "clear";
       };
 
       zshrc.content = ''

@@ -8,6 +8,7 @@
       screenshot
       amane
       nightlight
+      dunst
       umbriel
 
       # -- Apps --

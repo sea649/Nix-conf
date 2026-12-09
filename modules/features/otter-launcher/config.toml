@@ -223,11 +223,11 @@ cmd = """
 umbriel msg window-set-primary-extent 0.365;
 umbriel msg window-set-secondary-extent 0.600;
 umbriel msg window-center;
-amane ipc call notification-history | jq -r '.[] | [
-  ((.summary // "(no summary)") | gsub("[\t\r\n]"; " ")),
-  ("app: " + (.app_name // "unknown")
-   + " · urgency: " + (.urgency // "normal")
-   + " · " + ((.body // "(no body)") | gsub("\t"; "    ") | gsub("\r"; "") | gsub("\n"; " ⏎ ")))
+dunstctl history | jq -r '.data[][] | [
+  ((.summary.data // "(no summary)") | gsub("[\t\r\n]"; " ")),
+  ("app: " + (.appname.data // "unknown")
+   + " · urgency: " + ((.urgency.data // "normal") | ascii_downcase)
+   + " · " + ((.body.data // "(no body)") | gsub("\t"; "    ") | gsub("\r"; "") | gsub("\n"; " ⏎ ")))
 ] | @tsv' | fsel --dmenu --delimiter $'\t' --with-nth 1
 """
 

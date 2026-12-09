@@ -1,13 +1,24 @@
-use std::{collections::HashMap, fs, process::Command, time::Duration};
+use std::{fs, time::Duration};
 
 use amane::{Audio, Bluetooth, Brightness, Media, Service};
 
-#[derive(Clone, Copy, PartialEq, Eq, Hash)]
+#[derive(Clone, Copy, PartialEq, Eq)]
 enum Kind {
     Volume,
     Brightness,
     Caps,
     Media,
+}
+
+impl Kind {
+    fn tag(self) -> &'static str {
+        match self {
+            Self::Volume => "osd-volume",
+            Self::Brightness => "osd-brightness",
+            Self::Caps => "osd-caps",
+            Self::Media => "osd-media",
+        }
+    }
 }
 
 pub struct Osd {
@@ -16,7 +27,6 @@ pub struct Osd {
     brightness: u8,
     caps: bool,
     playing: bool,
-    id: HashMap<Kind, u32>,
 }
 
 impl Service for Osd {
@@ -38,7 +48,6 @@ impl Service for Osd {
             brightness,
             caps: caps_lock(),
             playing,
-            id: HashMap::new(),
         }
     }
 
@@ -57,7 +66,7 @@ impl Service for Osd {
             self.muted = muted;
 
             if muted {
-                self.show(Kind::Volume, "Volume", "  Muted");
+                self.show(Kind::Volume, "Volume", "  Muted", Some(0));
             } else {
                 let bluetooth = Bluetooth::read()
                     .devices()
@@ -65,7 +74,12 @@ impl Service for Osd {
                     .any(|device| device.connected() && device.icon().starts_with("audio"));
                 let icon = if bluetooth { " " } else { " " };
 
-                self.show(Kind::Volume, "Volume", &format!("{icon}{volume}%"));
+                self.show(
+                    Kind::Volume,
+                    "Volume",
+                    &format!("{icon}{volume}%"),
+                    Some(volume),
+                );
             }
         }
 
@@ -73,14 +87,24 @@ impl Service for Osd {
 
         if brightness != self.brightness {
             self.brightness = brightness;
-            self.show(Kind::Brightness, "Brightness", &format!("{brightness}%"));
+            self.show(
+                Kind::Brightness,
+                "Brightness",
+                &format!("{brightness}%"),
+                Some(brightness),
+            );
         }
 
         let caps = caps_lock();
 
         if caps != self.caps {
             self.caps = caps;
-            self.show(Kind::Caps, "Caps Lock", if caps { "On" } else { "Off" });
+            self.show(
+                Kind::Caps,
+                "Caps Lock",
+                if caps { "On" } else { "Off" },
+                None,
+            );
         }
 
         let media = Media::read();
@@ -96,7 +120,7 @@ impl Service for Osd {
                 (false, false) => format!("{title} — {artist}"),
             };
 
-            self.show(Kind::Media, "Now Playing", &body);
+            self.show(Kind::Media, "Now Playing", &body, None);
         }
 
         self.playing = playing;
@@ -106,33 +130,22 @@ impl Service for Osd {
 }
 
 impl Osd {
-    fn show(&mut self, kind: Kind, summary: &str, body: &str) {
-        let replace = self.id.get(&kind).copied().unwrap_or(0).to_string();
+    fn show(&self, kind: Kind, summary: &str, body: &str, value: Option<u8>) {
+        let value = value
+            .map(|value| format!(" -h int:value:{value}"))
+            .unwrap_or_default();
 
-        let output = Command::new("notify-send")
-            .args([
-                "-u",
-                "low",
-                "-a",
-                "osd",
-                "-r",
-                replace.as_str(),
-                "-p",
-                summary,
-                body,
-            ])
-            .output();
-
-        let Ok(output) = output else {
-            return;
-        };
-
-        let id = String::from_utf8_lossy(&output.stdout);
-
-        if let Ok(id) = id.trim().parse::<u32>() {
-            self.id.insert(kind, id);
-        }
+        amane::spawn(&format!(
+            "notify-send -u low -a osd -t 2000 -h string:x-dunst-stack-tag:{}{value} {} {}",
+            kind.tag(),
+            quote(summary),
+            quote(body),
+        ));
     }
+}
+
+fn quote(text: &str) -> String {
+    format!("'{}'", text.replace('\'', "'\\''"))
 }
 
 pub fn start() {

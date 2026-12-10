@@ -17,7 +17,6 @@ use std::sync::LazyLock;
 // 00 = 0% opacity
 pub const BAR: &str = "#1e1e2e99";
 pub const SURFACE_0_TRANSPARENT: &str = "#31324499";
-pub const NOTIFICATION_BACKGROUND: &str = "#313244E6";
 
 // -- Wallpaper --
 pub static WALLPAPER: LazyLock<String> = LazyLock::new(|| {
@@ -32,7 +31,7 @@ pub const FONT: &str = "Maple Mono NF ExtraBold";
 
 pub const LOCK_WALLPAPER: &str = "/home/sea/wallpaper/wallhaven-x6x3gz_1920x1200.png";
 pub const LOCK_WALLPAPER_OVERLAY: &str =
-    "/home/sea/Nix-conf/modules/features/desktop/hyprlock/cat.png";
+    "/home/sea/Nix-conf/assets/cat.png";
 pub const PROFILE: &str = "/home/sea/Nix-conf/assets/avatar.png";
 
 // -- Color scheme

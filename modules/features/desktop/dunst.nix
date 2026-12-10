@@ -96,7 +96,6 @@
 
         osd = {
           appname = "osd";
-          icon_position = "off";
           history_ignore = true;
           highlight = "#cba6f7";
         };

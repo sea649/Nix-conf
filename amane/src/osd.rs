@@ -66,7 +66,7 @@ impl Service for Osd {
             self.muted = muted;
 
             if muted {
-                self.show(Kind::Volume, "Volume", "  Muted", Some(0));
+                self.show(Kind::Volume, "Volume", "  Muted", Some(0), None);
             } else {
                 let bluetooth = Bluetooth::read()
                     .devices()
@@ -79,6 +79,7 @@ impl Service for Osd {
                     "Volume",
                     &format!("{icon}{volume}%"),
                     Some(volume),
+                    None,
                 );
             }
         }
@@ -92,6 +93,7 @@ impl Service for Osd {
                 "Brightness",
                 &format!("{brightness}%"),
                 Some(brightness),
+                None,
             );
         }
 
@@ -104,6 +106,7 @@ impl Service for Osd {
                 "Caps Lock",
                 if caps { "On" } else { "Off" },
                 None,
+                None,
             );
         }
 
@@ -111,6 +114,7 @@ impl Service for Osd {
         let playing = media.playing();
         let title = String::from(media.title());
         let artist = String::from(media.artist());
+        let art_url = String::from(media.art_url());
         drop(media);
 
         if playing && !self.playing {
@@ -120,7 +124,13 @@ impl Service for Osd {
                 (false, false) => format!("{title} — {artist}"),
             };
 
-            self.show(Kind::Media, "Now Playing", &body, None);
+            self.show(
+                Kind::Media,
+                "Now Playing",
+                &body,
+                None,
+                art_path(&art_url).as_deref(),
+            );
         }
 
         self.playing = playing;
@@ -130,13 +140,16 @@ impl Service for Osd {
 }
 
 impl Osd {
-    fn show(&self, kind: Kind, summary: &str, body: &str, value: Option<u8>) {
+    fn show(&self, kind: Kind, summary: &str, body: &str, value: Option<u8>, art: Option<&str>) {
         let value = value
             .map(|value| format!(" -h int:value:{value}"))
             .unwrap_or_default();
+        let icon = art
+            .map(|path| format!(" -i {}", quote(path)))
+            .unwrap_or_default();
 
         amane::spawn(&format!(
-            "notify-send -u low -a osd -t 2000 -h string:x-dunst-stack-tag:{}{value} {} {}",
+            "notify-send -u low -a osd -t 2000 -h string:x-dunst-stack-tag:{}{value}{icon} {} {}",
             kind.tag(),
             quote(summary),
             quote(body),
@@ -146,6 +159,42 @@ impl Osd {
 
 fn quote(text: &str) -> String {
     format!("'{}'", text.replace('\'', "'\\''"))
+}
+
+fn art_path(url: &str) -> Option<String> {
+    let url = url
+        .strip_prefix("file://localhost")
+        .or_else(|| url.strip_prefix("file://"))
+        .unwrap_or(url);
+
+    if url.is_empty() || url.starts_with("http://") || url.starts_with("https://") {
+        return None;
+    }
+
+    Some(percent_decode(url))
+}
+
+fn percent_decode(text: &str) -> String {
+    let bytes = text.as_bytes();
+    let mut decoded = Vec::with_capacity(bytes.len());
+    let mut index = 0;
+
+    while index < bytes.len() {
+        if bytes[index] == b'%'
+            && let Some(hex) = text.get(index + 1..index + 3)
+            && hex.bytes().all(|byte| byte.is_ascii_hexdigit())
+            && let Ok(byte) = u8::from_str_radix(hex, 16)
+        {
+            decoded.push(byte);
+            index += 3;
+            continue;
+        }
+
+        decoded.push(bytes[index]);
+        index += 1;
+    }
+
+    String::from_utf8_lossy(&decoded).into_owned()
 }
 
 pub fn start() {

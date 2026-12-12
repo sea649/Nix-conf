@@ -6,7 +6,7 @@
       settings = {
         default_markup = "markdown";
         image_preview = {
-          protocol.type = "kitty";
+          protocol.type = "sixel";
           size = {
             width = 66;
             height = 10;

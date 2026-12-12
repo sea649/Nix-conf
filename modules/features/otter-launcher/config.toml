@@ -38,13 +38,12 @@ scrollbar = false
 separator = true
 separator_label = "  otter "
 
-
-[image]
-format = "kitty"
-path = "~/Nix-conf/assets/avatar.png"
-width = 12
-position = "left"
-padding = [0, 1, 0, 1]
+# [image]
+# format = "sixel"
+# path = "~/Nix-conf/assets/avatar.png"
+# width = 12
+# position = "left"
+# padding = [0, 1, 0, 1]
 
 # ---\ Modules /---
 
@@ -163,7 +162,7 @@ notify-send "flake-update" "$body"
 description = "nix shell"
 prefix = "nsh"
 cmd = """
-kitty -e zsh -c 'cd ~/Nix-conf && IN_NIX_SHELL=impure nix shell nixpkgs#{}'
+footclient -e zsh -c 'cd ~/Nix-conf && IN_NIX_SHELL=impure nix shell nixpkgs#{}'
 """
 with_argument = true
 unbind_proc = true

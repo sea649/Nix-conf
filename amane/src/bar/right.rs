@@ -42,7 +42,7 @@ fn volscroll(scroll: Scroll) {
 
 // -- Network functions --
 fn open_network(_: Button) {
-    amane::spawn("kitty --title=otter-launcher -e otter-launcher wi");
+    amane::spawn("footclient --title=otter-launcher -e otter-launcher wi");
 }
 
 // -- System monitor --

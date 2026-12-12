@@ -15,7 +15,7 @@
       browser
       foliate
       keepassxc
-      kitty
+      foot
       mullvad
       obs
       obsidian

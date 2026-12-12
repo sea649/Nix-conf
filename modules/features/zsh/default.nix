@@ -84,13 +84,6 @@
         export CARAPACE_BRIDGES='zsh,fish,bash,inshellisense'
         source <(${lib.getExe pkgs.carapace} _carapace zsh)
 
-        if [[ -n "$KITTY_INSTALLATION_DIR" ]]; then
-          export KITTY_SHELL_INTEGRATION="enabled"
-          autoload -Uz -- "$KITTY_INSTALLATION_DIR"/shell-integration/zsh/kitty-integration
-          kitty-integration
-          unfunction kitty-integration
-        fi
-
         ${lib.getExe pkgs.nix-your-shell} zsh | source /dev/stdin
 
         if (( ''${+terminfo[smkx]} )) && (( ''${+terminfo[rmkx]} )); then

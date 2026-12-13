@@ -44,6 +44,7 @@
       ".config/rmpc/config.ron".text = ''
         (
             address: "127.0.0.1:6600",
+            lyrics_dir: Some("/home/sea/Music"),
         )
       '';
     };

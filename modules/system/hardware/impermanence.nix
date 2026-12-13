@@ -105,9 +105,11 @@
             ".config/obs-studio"
             ".config/vesktop"
             ".config/concord"
+            ".config/nicotine"
             ".config/news-flash"
             ".config/syncthing"
             ".config/opencode"
+            ".config/rmpc"
 
             # editor / terminal / shell config
             ".config/nvim"
@@ -148,6 +150,7 @@
             ".local/share/nvim-personal"
             ".local/share/SEA-neovim-config"
             ".local/share/news-flash"
+            ".local/share/mpd"
             ".local/share/serein-development"
             ".local/share/fractal"
             ".local/share/iamb"

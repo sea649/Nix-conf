@@ -9,6 +9,7 @@
       bottom
       lazygit
       television
+      rmpc
       terminal-tools
     ];
   in {

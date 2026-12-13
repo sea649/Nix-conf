@@ -21,6 +21,7 @@
       obsidian
       opencode
       qbittorrent
+      nicotine-plus
       luciole
       tuta
       localsend

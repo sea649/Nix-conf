@@ -17,8 +17,6 @@
     services.syncthing = {
       enable = true;
 
-      # NixOS runs Syncthing as a system service, so point it at the
-      # real user and writable per-user config/data locations.
       user = config.dotfiles.username;
       group = "users";
       configDir = "${home}/.config/syncthing";
@@ -40,12 +38,12 @@
             fsPath = "${home}/.local/state/syncthing-versions/keepass";
             params = {
               cleanInterval = "3600";
-              maxAge = "7776000"; # 90 days
+              maxAge = "7776000";
             };
           };
 
           ignorePatterns = [
-            "(?d).~lock.*" # KeePassXC lock file
+            "(?d).~lock.*"
             "(?d).stfolder"
             "(?d).stignore"
             "(?d).stversions"
@@ -56,7 +54,7 @@
 
         folders.Notes = {
           path = "~/Sync/Notes";
-          id = "Notes"; # must be identical on every device
+          id = "Notes";
           label = "Notes";
           devices = lib.attrNames peers;
           type = "sendreceive";
@@ -67,17 +65,38 @@
             fsPath = "${home}/.local/state/syncthing-versions/Notes";
             params = {
               cleanInterval = "3600";
-              maxAge = "7776000"; # 90 days
+              maxAge = "7776000";
             };
           };
 
           ignorePatterns = [
-            "(?d).~lock.*" # KeePassXC lock file
+            "(?d).~lock.*"
             "(?d).stfolder"
             "(?d).stignore"
             "(?d).stversions"
             "(?d)*.tmp"
             "(?d).DS_Store"
+          ];
+        };
+
+        folders.Music = {
+          path = "~/Music";
+          id = "Music";
+          label = "Music";
+          devices = lib.attrNames peers;
+          type = "sendreceive";
+          ignorePerms = true;
+
+          ignorePatterns = [
+            "(?d).stfolder"
+            "(?d).stignore"
+            "(?d).stversions"
+            "(?d).DS_Store"
+            "(?d)Thumbs.db"
+            "(?d)desktop.ini"
+            "(?d)*.tmp"
+            "(?d)*.part"
+            "(?d)*.crdownload"
           ];
         };
 

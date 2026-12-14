@@ -99,13 +99,37 @@ wiremix
 """
 
 [[modules]]
-description = "set power profile"
+description = "set power profile to Balanced"
+prefix = "pb"
+cmd = "powerprofilesctl set balanced"
+
+[[modules]]
+description = "set power profile to Performance"
 prefix = "pp"
-cmd = "powerprofilesctl set {}"
+cmd = "powerprofilesctl set performance"
+
+[[modules]]
+description = "set power profile to Power-saver"
+prefix = "ps"
+cmd = "powerprofilesctl set power-saver"
+
+[[modules]]
+description = "get power profile"
+prefix = "pg"
+cmd = '''notify-send "Power profile" "$(powerprofilesctl get)"'''
+
+[[modules]]
+description = "set brightness"
+prefix = "br"
+cmd = "brightnessctl set {}%"
 with_argument = true
 
-# -- Nix management --
+[[modules]]
+description = "get brightness"
+prefix = "bg"
+cmd = '''notify-send "Brightness" "$(brightnessctl get)"'''
 
+# -- Nix management --
 [[modules]]
 description = "Nixos rebuild"
 prefix = "nos"
@@ -114,10 +138,14 @@ umbriel msg window-set-primary-extent 0.365;
 umbriel msg window-set-secondary-extent 0.600;
 umbriel msg window-center;
 umbriel msg window-toggle-pinned;
-nh os switch 2>&1 | tee /tmp/nh-switch.log;
-body=$(sed -E 's/\x1b\\[[0-9;]*m//g' /tmp/nh-switch.log | rg -iN -e '^PATHS:' -e '^SIZE:' -e '^error' | head -5)
-[ -n "$body" ] || body="see /tmp/nh-switch.log"
-notify-send "nixos-rebuild" "$body"
+script -qefc 'nh os switch' /tmp/nh-switch.log;
+rc=$?
+clean=$(sed -E 's/\\x1b\\[[0-9;?]*[A-Za-z]//g' /tmp/nh-switch.log | tr '\\r' '\\n')
+if [ "$rc" -eq 0 ]; then
+  notify-send "nixos-rebuild" "$(printf '%s\\n' "$clean" | rg -N '^(PATHS:|SIZE:|> )' | head -6)"
+else
+  notify-send "nixos-rebuild failed" "$(printf '%s\\n' "$clean" | rg -iN 'error|failed' | tail -5)"
+fi
 """
 
 [[modules]]
@@ -128,8 +156,14 @@ umbriel msg window-set-primary-extent 0.365;
 umbriel msg window-set-secondary-extent 0.600;
 umbriel msg window-center;
 umbriel msg window-toggle-pinned;
-nh clean all 2>&1 | tee /tmp/nix-gc.log;
-notify-send "nix gc" "$(tail -n 3 /tmp/nix-gc.log | sed -E 's/\x1b\\[[0-9;]*m//g; s/^> //')"
+script -qefc 'nh clean all' /tmp/nix-gc.log;
+rc=$?
+clean=$(sed -E '1d;$d; s/\\x1b\\[[0-9;?]*[A-Za-z]//g' /tmp/nix-gc.log | tr '\\r' '\\n')
+if [ "$rc" -eq 0 ]; then
+  notify-send "nix gc" "$(printf '%s\\n' "$clean" | rg -v '^$' | tail -n 3)"
+else
+  notify-send "nix gc failed" "$(printf '%s\\n' "$clean" | rg -iN 'error|failed' | tail -5)"
+fi
 """
 
 [[modules]]
@@ -151,11 +185,15 @@ umbriel msg window-set-primary-extent 0.365;
 umbriel msg window-set-secondary-extent 0.600;
 umbriel msg window-center;
 umbriel msg window-toggle-pinned;
-nix flake update --flake ~/Nix-conf;
-nh os switch 2>&1 | tee /tmp/flake-update.log;
-body=$(sed -E 's/\x1b\\[[0-9;]*m//g' /tmp/flake-update.log | rg -iN -e '^PATHS:' -e '^SIZE:' -e '^error' | head -5)
-[ -n "$body" ] || body="see /tmp/flake-update.log"
-notify-send "flake-update" "$body"
+nix flake update --flake ~/Nix-conf || { notify-send "flake-update failed" "nix flake update failed"; exit; }
+script -qefc 'nh os switch' /tmp/flake-update.log;
+rc=$?
+clean=$(sed -E 's/\\x1b\\[[0-9;?]*[A-Za-z]//g' /tmp/flake-update.log | tr '\\r' '\\n')
+if [ "$rc" -eq 0 ]; then
+  notify-send "flake-update" "$(printf '%s\\n' "$clean" | rg -N '^(PATHS:|SIZE:|> )' | head -6)"
+else
+  notify-send "flake-update failed" "$(printf '%s\\n' "$clean" | rg -iN 'error|failed' | tail -5)"
+fi
 """
 
 [[modules]]
@@ -176,8 +214,15 @@ umbriel msg window-set-secondary-extent 0.600;
 umbriel msg window-center;
 umbriel msg window-toggle-pinned;
 cd ~/Nix-conf;
-nix fmt . 2>&1 | tee /tmp/nix-fmt.log;
-notify-send "nix fmt" "$(tail -n 3 /tmp/nix-fmt.log | sed -E 's/\x1b\\[[0-9;]*m//g; s/^> //')"
+script -qefc 'nix fmt .' /tmp/nix-fmt.log;
+rc=$?
+clean=$(sed -E '1d;$d; s/\\x1b\\[[0-9;?]*[A-Za-z]//g; s/^> //' /tmp/nix-fmt.log | tr '\\r' '\\n')
+if [ "$rc" -eq 0 ]; then
+  body=$(printf '%s\\n' "$clean" | rg -v '^$' | tail -n 3)
+  notify-send "nix fmt" "${body:-done}"
+else
+  notify-send "nix fmt failed" "$(printf '%s\\n' "$clean" | rg -iN 'error|failed' | tail -5)"
+fi
 """
 
 [[modules]]

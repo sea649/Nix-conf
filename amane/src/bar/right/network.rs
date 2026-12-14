@@ -26,8 +26,13 @@ fn color(link: Link) -> Color {
     }
 }
 
-pub fn view() -> Text {
+pub fn view() -> Option<Text> {
     let network = Network::read();
+
+    if network.connected() && !network.connecting() {
+        return None;
+    }
+
     let link = network.link();
     let strength = network.strength();
 
@@ -40,5 +45,5 @@ pub fn view() -> Text {
     };
 
     // -- Widget assembly --
-    Text::new(format!("{} {label}", icon(link, strength))).color(color(link))
+    Some(Text::new(format!("{} {label}", icon(link, strength))).color(color(link)))
 }

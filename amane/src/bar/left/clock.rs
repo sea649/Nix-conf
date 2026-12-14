@@ -9,7 +9,7 @@ pub struct Clock {
 impl Service for Clock {
     fn new() -> Self {
         Self {
-            time: amane::output("date +\"%a, %d %h • %H•%M\""),
+            time: amane::output("date +\"%a %d %h | %H:%M\""),
         }
     }
 
@@ -18,7 +18,7 @@ impl Service for Clock {
     }
 
     fn update(&mut self) -> bool {
-        let time = amane::output("date +\"%a, %d %h • %H•%M\"");
+        let time = amane::output("date +\"%a %d %h | %H:%M\"");
 
         let changed = time != self.time;
 

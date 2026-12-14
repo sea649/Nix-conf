@@ -185,7 +185,9 @@ umbriel msg window-set-primary-extent 0.365;
 umbriel msg window-set-secondary-extent 0.600;
 umbriel msg window-center;
 umbriel msg window-toggle-pinned;
-nix flake update --flake ~/Nix-conf || { notify-send "flake-update failed" "nix flake update failed"; exit; }
+cd ~/Nix-conf || exit;
+nix flake update || { notify-send "flake-update failed" "nix flake update failed"; exit; }
+tack update || { notify-send "flake-update failed" "tack update failed"; exit; }
 script -qefc 'nh os switch' /tmp/flake-update.log;
 rc=$?
 clean=$(sed -E 's/\\x1b\\[[0-9;?]*[A-Za-z]//g' /tmp/flake-update.log | tr '\\r' '\\n')

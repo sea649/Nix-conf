@@ -26,9 +26,6 @@
         system
         desktop
         terminal-utils
-        freetube
-        newsflash
-        stremio
         ./_hardware-configuration.nix
       ]);
   };

@@ -13,18 +13,13 @@
 
       # -- Apps --
       browser
-      foliate
       keepassxc
       foot
       mullvad
-      obs
-      obsidian
       opencode
       qbittorrent
       nicotine-plus
       luciole
-      tuta
-      localsend
 
       # -- Utils --
       beets

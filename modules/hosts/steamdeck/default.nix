@@ -37,9 +37,6 @@
         terminal-utils
         gaming
         blockbench
-        freetube
-        newsflash
-        stremio
         discord
         matrix
         ./_hardware-configuration.nix

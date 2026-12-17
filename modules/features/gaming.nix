@@ -1,9 +1,5 @@
-{self, ...}: {
-  flake.nixosModules.gaming = {
-    pkgs,
-    config,
-    ...
-  }: {
+{...}: {
+  flake.nixosModules.gaming = {pkgs, ...}: {
     environment.systemPackages = with pkgs; [
       mangohud
       prismlauncher

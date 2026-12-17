@@ -1,9 +1,5 @@
 {inputs, ...}: {
-  flake.nixosModules.nix = {
-    pkgs,
-    config,
-    ...
-  }: {
+  flake.nixosModules.nix = {config, ...}: {
     disabledModules = ["programs/tack.nix"];
 
     imports = [
@@ -31,21 +27,20 @@
         "cache.manic.systems-1:s6OZanN8Us8vRi0jVivP3qlMn0cYHBjBALKrNe5nH8s="
       ];
     };
-    nix.extraOptions = ''
-      !include /run/agenix/nix-access-tokens
-    '';
-    programs.tack.enable = true;
-    systemd.tmpfiles.rules = ["d /nix/tmp 0755 root root -"];
-    programs.nh = {
-      enable = true;
-      flake = config.dotfiles.repoPath;
-      clean = {
+    programs = {
+      tack.enable = true;
+      nh = {
         enable = true;
-        dates = "weekly";
-        extraArgs = "--keep 5 --keep-since 3d";
+        flake = config.dotfiles.repoPath;
+        clean = {
+          enable = true;
+          dates = "weekly";
+          extraArgs = "--keep 5 --keep-since 3d";
+        };
       };
+      nix-index-database.comma.enable = true;
     };
+    systemd.tmpfiles.rules = ["d /nix/tmp 0755 root root -"];
     nixpkgs.config.allowUnfree = true;
-    programs.nix-index-database.comma.enable = true;
   };
 }

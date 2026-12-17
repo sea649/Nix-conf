@@ -414,5 +414,5 @@ umbriel msg window-set-primary-extent 0.6;
 umbriel msg window-set-secondary-extent 0.600;
 umbriel msg window-center;
 cd ~/Sync/Notes/;
-nvim
+nvim /home/sea/Sync/Notes/Todo.org
 """

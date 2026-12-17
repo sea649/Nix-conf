@@ -15,7 +15,7 @@ use std::sync::LazyLock;
 // 33 = 20% opacity
 // 1A = 10% opacity
 // 00 = 0% opacity
-pub const BAR: &str = "#1e1e2e99";
+pub const BAR: &str = "#1e1e2e00";
 pub const SURFACE_0_TRANSPARENT: &str = "#31324499";
 
 // -- Wallpaper --

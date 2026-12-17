@@ -4,10 +4,6 @@
     config,
     ...
   }: {
-    imports = [
-      self.nixosModules.prism-symlink
-      self.nixosModules.sync-ironfall
-    ];
     environment.systemPackages = with pkgs; [
       mangohud
       prismlauncher

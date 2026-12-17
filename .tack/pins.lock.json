@@ -220,8 +220,8 @@
     "type": "git",
     "url": "https://codeberg.org/SEA1111111/yazi-config",
     "ref": "HEAD",
-    "rev": "e2e2ce4ff7c2ecca11afec4b8005c7f0e30edbd4",
-    "narHash": "sha256-s+YvtBKKs6BcjVs7uoCtd4c4ps1byKy10rm6Ac4AH8M=",
-    "lastModified": 1796415070
+    "rev": "bb5cdd1b52debb992c1e70ede8832d225234d4e6",
+    "narHash": "sha256-M8TkmyOOAD9r24HI033sEWjGz5teanZhYbdizuSAKjg=",
+    "lastModified": 1797520269
   }
 }

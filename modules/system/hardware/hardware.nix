@@ -1,5 +1,5 @@
-{...}: {
-  flake.nixosModules.hardware = {...}: {
+_: {
+  flake.nixosModules.hardware = _: {
     hardware.bluetooth.enable = true;
     hardware.graphics = {
       enable = true;

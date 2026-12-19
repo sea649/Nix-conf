@@ -1,4 +1,4 @@
-{...}: {
+_: {
   flake.nixosModules.polkit-agent = {pkgs, ...}: {
     environment.systemPackages = [
       (pkgs.writeShellApplication {

@@ -1,9 +1,5 @@
-{...}: {
-  flake.nixosModules.gtk = {
-    pkgs,
-    config,
-    ...
-  }: {
+_: {
+  flake.nixosModules.gtk = {pkgs, ...}: {
     environment.systemPackages = with pkgs; [
       (catppuccin-gtk.override {
         accents = ["mauve"];

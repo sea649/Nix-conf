@@ -1,5 +1,5 @@
 {self, ...}: {
-  flake.nixosModules.terminal-utils = {...}: let
+  flake.nixosModules.terminal-utils = _: let
     modules = with self.nixosModules; [
       oh-my-posh
       tmux

@@ -1,4 +1,4 @@
-{...}: {
+_: {
   flake.nixosModules.xkg = {config, ...}: {
     hjem.users.${config.dotfiles.username}.files = {
       ".config/mimeapps.list".source = ./mimeapps.list;

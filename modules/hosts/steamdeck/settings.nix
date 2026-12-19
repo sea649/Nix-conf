@@ -1,5 +1,5 @@
-{...}: {
-  flake.nixosModules.steamdeck-options = {...}: {
+_: {
+  flake.nixosModules.steamdeck-options = _: {
     dotfiles = {
       username = "sea";
       email = " ";

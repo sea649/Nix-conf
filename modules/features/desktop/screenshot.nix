@@ -1,4 +1,4 @@
-{...}: {
+_: {
   flake.nixosModules.screenshot = {pkgs, ...}: let
     commonPkgs = with pkgs; [
       coreutils

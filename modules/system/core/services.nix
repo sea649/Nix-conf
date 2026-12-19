@@ -1,5 +1,5 @@
-{...}: {
-  flake.nixosModules.services = {...}: {
+_: {
+  flake.nixosModules.services = _: {
     services = {
       printing.enable = true;
       fstrim.enable = true;

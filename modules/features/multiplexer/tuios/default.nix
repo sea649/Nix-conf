@@ -1,4 +1,4 @@
-{...}: {
+_: {
   flake.nixosModules.tuios = {
     config,
     pkgs,

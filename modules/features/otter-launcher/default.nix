@@ -25,7 +25,7 @@
         final-config = pkgs.writeText "config.toml" (builtins.readFile ./config.toml);
       in
         inputs.wrappers.lib.wrapPackage (
-          {...}: {
+          _: {
             inherit pkgs;
             package = inputs'.otter-launcher.packages.default;
             runtimePkgs = with pkgs; [

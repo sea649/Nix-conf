@@ -1,9 +1,5 @@
-{...}: {
-  flake.nixosModules.greeter = {
-    config,
-    pkgs,
-    ...
-  }: {
+_: {
+  flake.nixosModules.greeter = _: {
     services.displayManager.ly = {
       enable = true;
       x11Support = false;

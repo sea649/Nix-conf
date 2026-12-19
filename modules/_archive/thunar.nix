@@ -1,10 +1,5 @@
-{...}: {
-  flake.nixosModules.thunar = {
-    config,
-    lib,
-    pkgs,
-    ...
-  }: {
+_: {
+  flake.nixosModules.thunar = {pkgs, ...}: {
     xdg.portal.enable = true;
     programs = {
       thunar = {

@@ -1,4 +1,4 @@
-{...}: {
+_: {
   flake.nixosModules.setup = {config, ...}: {
     nixpkgs.hostPlatform = config.dotfiles.system;
     time.timeZone = config.dotfiles.timezone;

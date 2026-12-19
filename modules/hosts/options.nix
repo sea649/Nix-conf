@@ -1,9 +1,5 @@
-{...}: {
-  flake.nixosModules.options = {
-    lib,
-    pkgs,
-    ...
-  }: let
+_: {
+  flake.nixosModules.options = {lib, ...}: let
     kernels = [
       "normal"
       "zen"

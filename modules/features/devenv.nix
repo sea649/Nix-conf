@@ -1,5 +1,5 @@
-{...}: {
-  flake.nixosModules.devenv = {pkgs, ...}: {
+_: {
+  flake.nixosModules.devenv = _: {
     programs.devenv = {
       enable = true;
       enableZshIntegration = true;

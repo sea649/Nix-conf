@@ -1,5 +1,5 @@
-{...}: {
-  flake.nixosModules.console = {...}: {
+_: {
+  flake.nixosModules.console = _: {
     console.colors = [
       "1e1e2e"
       "f38ba8"

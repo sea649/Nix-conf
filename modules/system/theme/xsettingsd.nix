@@ -1,9 +1,5 @@
-{...}: {
-  flake.nixosModules.xsettingsd = {
-    config,
-    pkgs,
-    ...
-  }: {
+_: {
+  flake.nixosModules.xsettingsd = {pkgs, ...}: {
     environment.systemPackages = [pkgs.xsettingsd];
 
     environment.etc."xdg/xsettingsd/xsettingsd.conf".text = ''

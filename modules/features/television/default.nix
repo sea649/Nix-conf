@@ -25,7 +25,7 @@
       }
     ];
   in {
-    packages.television = inputs.wrappers.lib.wrapPackage ({...}: {
+    packages.television = inputs.wrappers.lib.wrapPackage (_: {
       inherit pkgs;
       package = inputs'.television.packages.default;
       env.TELEVISION_CONFIG = "${configDir}";

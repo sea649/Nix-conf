@@ -8,7 +8,7 @@
   });
 
   perSystem = {pkgs, ...}: {
-    packages.delta = inputs.wrappers.lib.wrapPackage ({...}: {
+    packages.delta = inputs.wrappers.lib.wrapPackage (_: {
       inherit pkgs;
       package = pkgs.delta;
       flags = {

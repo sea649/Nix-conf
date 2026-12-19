@@ -12,7 +12,7 @@
     self',
     ...
   }: {
-    packages.hypridle = inputs.wrappers.lib.wrapPackage ({...}: {
+    packages.hypridle = inputs.wrappers.lib.wrapPackage (_: {
       inherit pkgs;
       package = pkgs.hypridle;
 

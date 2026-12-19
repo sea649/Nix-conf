@@ -17,7 +17,7 @@
     ...
   }: {
     packages.fsel = inputs.wrappers.lib.wrapPackage (
-      {...}: {
+      _: {
         inherit pkgs;
         package = inputs'.fsel.packages.default;
         flags = {

@@ -1,6 +1,6 @@
 {inputs, ...}: {
   flake.nixosModules.nordend = {pkgs, ...}: let
-    nordend = (inputs.nordend.packages.${pkgs.stdenv.hostPlatform.system}.default).overrideAttrs (old: {
+    nordend = inputs.nordend.packages.${pkgs.stdenv.hostPlatform.system}.default.overrideAttrs (old: {
       postFixup =
         (old.postFixup or "")
         + ''

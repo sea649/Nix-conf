@@ -1,5 +1,5 @@
-{...}: {
-  flake.nixosModules.dunst = {...}: {
+_: {
+  flake.nixosModules.dunst = _: {
     services.dunst = {
       enable = true;
       settings = {

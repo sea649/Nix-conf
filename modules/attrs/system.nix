@@ -1,5 +1,5 @@
 {self, ...}: {
-  flake.nixosModules.system = {...}: let
+  flake.nixosModules.system = _: let
     modules = with self.nixosModules; [
       audio
       agenix

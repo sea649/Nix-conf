@@ -9,7 +9,7 @@
       ln -s ${./noctalia.toml} $out/noctalia/config.toml
     '';
 
-    noctalia = inputs.wrappers.lib.wrapPackage ({...}: {
+    noctalia = inputs.wrappers.lib.wrapPackage (_: {
       inherit pkgs;
       package = inputs.noctalia.packages.${pkgs.stdenv.hostPlatform.system}.default;
       env = {

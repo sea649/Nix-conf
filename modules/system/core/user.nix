@@ -1,8 +1,7 @@
-{...}: {
+_: {
   flake.nixosModules.user = {
     config,
     lib,
-    pkgs,
     ...
   }: {
     users.users.${config.dotfiles.username} = {

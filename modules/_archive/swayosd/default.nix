@@ -15,12 +15,8 @@
     services.udev.packages = [self'.packages.swayosd];
   });
 
-  perSystem = {
-    pkgs,
-    self',
-    ...
-  }: {
-    packages.swayosd = inputs.wrappers.lib.wrapPackage ({...}: {
+  perSystem = {pkgs, ...}: {
+    packages.swayosd = inputs.wrappers.lib.wrapPackage (_: {
       inherit pkgs;
       package = pkgs.swayosd;
       wrapperVariants.server = {

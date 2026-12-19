@@ -1,4 +1,4 @@
-{...}: {
+_: {
   flake.nixosModules.opencode-launcher = {pkgs, ...}: {
     environment.systemPackages = [
       (pkgs.writeShellApplication {

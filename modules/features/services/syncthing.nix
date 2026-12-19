@@ -1,4 +1,4 @@
-{...}: {
+_: {
   flake.nixosModules.syncthing = {
     config,
     lib,
@@ -25,79 +25,81 @@
       settings = {
         devices = peers;
 
-        folders.keepass = {
-          path = "~/Sync/keepass";
-          id = "keepass"; # must be identical on every device
-          label = "KeePass";
-          devices = lib.attrNames peers;
-          type = "sendreceive";
-          ignorePerms = true;
+        folders = {
+          keepass = {
+            path = "~/Sync/keepass";
+            id = "keepass"; # must be identical on every device
+            label = "KeePass";
+            devices = lib.attrNames peers;
+            type = "sendreceive";
+            ignorePerms = true;
 
-          versioning = {
-            type = "staggered";
-            fsPath = "${home}/.local/state/syncthing-versions/keepass";
-            params = {
-              cleanInterval = "3600";
-              maxAge = "7776000";
+            versioning = {
+              type = "staggered";
+              fsPath = "${home}/.local/state/syncthing-versions/keepass";
+              params = {
+                cleanInterval = "3600";
+                maxAge = "7776000";
+              };
             };
+
+            ignorePatterns = [
+              "(?d).~lock.*"
+              "(?d).stfolder"
+              "(?d).stignore"
+              "(?d).stversions"
+              "(?d)*.tmp"
+              "(?d).DS_Store"
+            ];
           };
 
-          ignorePatterns = [
-            "(?d).~lock.*"
-            "(?d).stfolder"
-            "(?d).stignore"
-            "(?d).stversions"
-            "(?d)*.tmp"
-            "(?d).DS_Store"
-          ];
-        };
+          Notes = {
+            path = "~/Sync/Notes";
+            id = "Notes";
+            label = "Notes";
+            devices = lib.attrNames peers;
+            type = "sendreceive";
+            ignorePerms = true;
 
-        folders.Notes = {
-          path = "~/Sync/Notes";
-          id = "Notes";
-          label = "Notes";
-          devices = lib.attrNames peers;
-          type = "sendreceive";
-          ignorePerms = true;
-
-          versioning = {
-            type = "staggered";
-            fsPath = "${home}/.local/state/syncthing-versions/Notes";
-            params = {
-              cleanInterval = "3600";
-              maxAge = "7776000";
+            versioning = {
+              type = "staggered";
+              fsPath = "${home}/.local/state/syncthing-versions/Notes";
+              params = {
+                cleanInterval = "3600";
+                maxAge = "7776000";
+              };
             };
+
+            ignorePatterns = [
+              "(?d).~lock.*"
+              "(?d).stfolder"
+              "(?d).stignore"
+              "(?d).stversions"
+              "(?d)*.tmp"
+              "(?d).DS_Store"
+            ];
           };
 
-          ignorePatterns = [
-            "(?d).~lock.*"
-            "(?d).stfolder"
-            "(?d).stignore"
-            "(?d).stversions"
-            "(?d)*.tmp"
-            "(?d).DS_Store"
-          ];
-        };
+          Music = {
+            path = "~/Music";
+            id = "Music";
+            label = "Music";
+            devices = lib.attrNames peers;
+            type = "sendreceive";
+            ignorePerms = true;
 
-        folders.Music = {
-          path = "~/Music";
-          id = "Music";
-          label = "Music";
-          devices = lib.attrNames peers;
-          type = "sendreceive";
-          ignorePerms = true;
-
-          ignorePatterns = [
-            "(?d).stfolder"
-            "(?d).stignore"
-            "(?d).stversions"
-            "(?d).DS_Store"
-            "(?d)Thumbs.db"
-            "(?d)desktop.ini"
-            "(?d)*.tmp"
-            "(?d)*.part"
-            "(?d)*.crdownload"
-          ];
+            ignorePatterns = [
+              "(?d).stfolder"
+              "(?d).stignore"
+              "(?d).stversions"
+              "(?d).DS_Store"
+              "(?d)Thumbs.db"
+              "(?d)desktop.ini"
+              "(?d)*.tmp"
+              "(?d)*.part"
+              "(?d)*.crdownload"
+            ];
+          };
         };
 
         options = {

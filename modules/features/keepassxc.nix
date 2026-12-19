@@ -1,4 +1,4 @@
-{...}: {
+_: {
   flake.nixosModules.keepassxc = {
     config,
     pkgs,

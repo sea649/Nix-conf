@@ -4,7 +4,7 @@
       inputs.omnisearch.packages.${pkgs.stdenv.hostPlatform.system}.default;
   };
 
-  flake.nixosModules.omnisearch = {...}: {
+  flake.nixosModules.omnisearch = _: {
     imports = [inputs.omnisearch.nixosModules.default];
 
     services.omnisearch = {

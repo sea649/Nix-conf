@@ -1,5 +1,5 @@
-{...}: {
-  flake.nixosModules.laptop-options = {...}: {
+_: {
+  flake.nixosModules.laptop-options = _: {
     dotfiles = {
       username = "sea";
       email = " ";

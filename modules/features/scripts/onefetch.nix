@@ -1,4 +1,4 @@
-{...}: {
+_: {
   flake.nixosModules.readme-onefetch = {
     config,
     pkgs,

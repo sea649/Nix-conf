@@ -11,7 +11,7 @@
 
   perSystem = {pkgs, ...}: {
     packages.beets = inputs.wrappers.lib.wrapPackage (
-      {...}: {
+      _: {
         inherit pkgs;
         package = pkgs.beets;
         env.BEETSDIR = "${pkgs.linkFarm "beets-config" [

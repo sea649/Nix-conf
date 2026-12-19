@@ -1,4 +1,4 @@
-{...}: {
+_: {
   flake.nixosModules.mullvad = {pkgs, ...}: let
     mullvadSettings = pkgs.writeText "mullvad-settings.json" (
       builtins.toJSON {

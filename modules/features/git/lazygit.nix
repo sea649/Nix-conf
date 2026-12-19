@@ -48,7 +48,7 @@
           - command: delta --paging=never
     '';
   in {
-    packages.lazygit = inputs.wrappers.lib.wrapPackage ({...}: {
+    packages.lazygit = inputs.wrappers.lib.wrapPackage (_: {
       inherit pkgs;
       package = pkgs.lazygit;
       flags = {

@@ -1,4 +1,4 @@
-{...}: {
+_: {
   flake.nixosModules.nicotine-plus = {pkgs, ...}: {
     environment.systemPackages = [pkgs.nicotine-plus];
 

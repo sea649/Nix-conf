@@ -8,7 +8,7 @@
   });
 
   perSystem = {pkgs, ...}: {
-    packages.bottom = inputs.wrappers.lib.wrapPackage ({...}: {
+    packages.bottom = inputs.wrappers.lib.wrapPackage (_: {
       inherit pkgs;
       package = pkgs.bottom;
       flags."--config_location" = ./bottom.toml;

@@ -1,5 +1,5 @@
 {self, ...}: {
-  flake.nixosModules.desktop = {...}: let
+  flake.nixosModules.desktop = _: let
     modules = with self.nixosModules; [
       # -- desktop environment --
       greeter

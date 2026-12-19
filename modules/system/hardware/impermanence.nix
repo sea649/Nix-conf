@@ -11,24 +11,27 @@
     imports = [inputs.impermanence.nixosModules.impermanence];
 
     config = mkIf cfg.impermanence.enable {
-      # /etc/shadow is on tmpfs, so runtime `passwd` changes would be lost.
-      # Use a hash file on the persistent volume instead.
       users.mutableUsers = false;
       users.users.${cfg.username}.hashedPasswordFile = "${persist}/passwords/${cfg.username}";
 
-      # Keep host keys on /persist and point sshd at them directly, so
-      # agenix does not depend on a stage-2 /etc/ssh bind mount.
-      services.openssh.hostKeys = lib.mkForce [
-        {
-          type = "ed25519";
-          path = "${persist}/etc/ssh/ssh_host_ed25519_key";
-        }
-        {
-          type = "rsa";
-          bits = 4096;
-          path = "${persist}/etc/ssh/ssh_host_rsa_key";
-        }
-      ];
+      services = {
+        openssh.hostKeys = lib.mkForce [
+          {
+            type = "ed25519";
+            path = "${persist}/etc/ssh/ssh_host_ed25519_key";
+          }
+          {
+            type = "rsa";
+            bits = 4096;
+            path = "${persist}/etc/ssh/ssh_host_rsa_key";
+          }
+        ];
+        journald.settings.Journal.Storage = "persistent";
+        btrfs.autoScrub = {
+          enable = true;
+          fileSystems = ["/nix"];
+        };
+      };
 
       environment.persistence.${persist} = {
         hideMounts = true;
@@ -182,8 +185,6 @@
         };
       };
 
-      # Directories that must exist before sshd/agenix/users run.
-      # impermanence #254: DynamicUser services expect /var/lib/private 0700.
       systemd.tmpfiles.rules = [
         "d ${persist}/etc/ssh 0755 root root -"
         "d ${persist}/passwords 0700 root root -"
@@ -193,12 +194,6 @@
       ];
       systemd.services."systemd-tmpfiles-resetup".serviceConfig.RemainAfterExit =
         lib.mkForce false;
-
-      services.journald.settings.Journal.Storage = "persistent";
-      services.btrfs.autoScrub = {
-        enable = true;
-        fileSystems = ["/nix"];
-      };
     };
   };
 }

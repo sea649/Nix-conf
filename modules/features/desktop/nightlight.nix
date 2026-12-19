@@ -1,4 +1,4 @@
-{...}: {
+_: {
   flake.nixosModules.nightlight = {pkgs, ...}: {
     environment.systemPackages = [
       pkgs.wlsunset
